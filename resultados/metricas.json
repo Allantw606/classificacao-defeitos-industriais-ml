@@ -1,0 +1,176 @@
+{
+  "base": "Steel Plates Faults (UCI ID 198)",
+  "linhas_originais": 1941,
+  "linhas_apos_transformacao": 1939,
+  "colunas_preditoras_originais": 27,
+  "colunas_preditoras_do_modelo": 25,
+  "tamanho_treino": 1357,
+  "tamanho_validacao": 291,
+  "tamanho_teste": 291,
+  "comparacao_na_validacao": {
+    "Gradient Boosting": {
+      "acurácia (treino)": 1.0,
+      "acurácia (validação)": 0.7663230240549829,
+      "F1-macro (validação)": 0.757916305990398
+    },
+    "KNN (vizinhos mais próximos)": {
+      "acurácia (treino)": 0.8216654384672071,
+      "acurácia (validação)": 0.7250859106529209,
+      "F1-macro (validação)": 0.7496109603521617
+    },
+    "Random Forest": {
+      "acurácia (treino)": 1.0,
+      "acurácia (validação)": 0.738831615120275,
+      "F1-macro (validação)": 0.7420439682845698
+    },
+    "Regressão logística": {
+      "acurácia (treino)": 0.739867354458364,
+      "acurácia (validação)": 0.711340206185567,
+      "F1-macro (validação)": 0.6992298682393485
+    },
+    "Referência ingênua": {
+      "acurácia (treino)": 0.3470891672807664,
+      "acurácia (validação)": 0.3470790378006873,
+      "F1-macro (validação)": 0.07361516034985423
+    }
+  },
+  "modelo_selecionado": "Gradient Boosting",
+  "teste": {
+    "acuracia": 0.7731958762886598,
+    "acertos": 225,
+    "precisao_macro": 0.8155749665719879,
+    "recall_macro": 0.7833024435448471,
+    "f1_macro": 0.7918204505344146,
+    "precisao_ponderada": 0.7814072944233805,
+    "recall_ponderado": 0.7731958762886598,
+    "f1_ponderado": 0.7753987296467733,
+    "por_tipo": {
+      "Pastry": {
+        "precisao": 0.5555555555555556,
+        "recall": 0.625,
+        "f1": 0.5882352941176471,
+        "registros": 24
+      },
+      "Z_Scratch": {
+        "precisao": 0.9285714285714286,
+        "recall": 0.896551724137931,
+        "f1": 0.9122807017543859,
+        "registros": 29
+      },
+      "K_Scatch": {
+        "precisao": 0.9814814814814815,
+        "recall": 0.9137931034482759,
+        "f1": 0.9464285714285714,
+        "registros": 58
+      },
+      "Stains": {
+        "precisao": 0.8461538461538461,
+        "recall": 1.0,
+        "f1": 0.9166666666666666,
+        "registros": 11
+      },
+      "Dirtiness": {
+        "precisao": 1.0,
+        "recall": 0.625,
+        "f1": 0.7692307692307693,
+        "registros": 8
+      },
+      "Bumps": {
+        "precisao": 0.6885245901639344,
+        "recall": 0.7,
+        "f1": 0.6942148760330579,
+        "registros": 60
+      },
+      "Other_Faults": {
+        "precisao": 0.7087378640776699,
+        "recall": 0.7227722772277227,
+        "f1": 0.7156862745098039,
+        "registros": 101
+      }
+    },
+    "classes": [
+      "Pastry",
+      "Z_Scratch",
+      "K_Scatch",
+      "Stains",
+      "Dirtiness",
+      "Bumps",
+      "Other_Faults"
+    ],
+    "matriz_confusao": [
+      [
+        15,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8
+      ],
+      [
+        0,
+        26,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        53,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5,
+        1,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        1,
+        0,
+        42,
+        14
+      ],
+      [
+        8,
+        2,
+        0,
+        1,
+        0,
+        17,
+        73
+      ]
+    ]
+  },
+  "validacao_cruzada_5_partes": {
+    "acuracia_media": 0.8015842313714654,
+    "acuracia_desvio": 0.01116319686627753,
+    "f1_macro_media": 0.8235396450855687,
+    "f1_macro_desvio": 0.016095416898328344
+  },
+  "referencia_ingenua_teste": {
+    "acuracia": 0.3470790378006873,
+    "f1_macro": 0.07361516034985423
+  }
+}

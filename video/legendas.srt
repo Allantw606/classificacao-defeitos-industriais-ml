@@ -1,0 +1,343 @@
+1
+00:00:00,510 --> 00:00:04,024
+Olá! Este é o meu projeto:
+Classificação Inteligente
+
+2
+00:00:04,024 --> 00:00:06,843
+de Defeitos Industriais
+utilizando Machine Learning.
+
+3
+00:00:06,943 --> 00:00:10,725
+O objetivo é construir uma
+esteira de aprendizado de máquina
+
+4
+00:00:10,725 --> 00:00:13,865
+que identifica o tipo de
+defeito em chapas de aço,
+
+5
+00:00:13,865 --> 00:00:16,782
+a partir das medições de cada defeito.
+
+6
+00:00:16,882 --> 00:00:20,659
+Em uma linha de produção, isso
+ajuda o controle da qualidade
+
+7
+00:00:20,659 --> 00:00:22,027
+a agir mais rápido.
+
+8
+00:00:22,127 --> 00:00:25,673
+Tudo está em um notebook
+Python, que eu executo agora.
+
+9
+00:00:28,510 --> 00:00:30,149
+A base é a Steel Plates Faults,
+
+10
+00:00:30,149 --> 00:00:33,812
+do repositório de aprendizado
+de máquina da UCI.
+
+11
+00:00:33,912 --> 00:00:37,210
+São 1.941 registros de defeitos,
+
+12
+00:00:37,210 --> 00:00:40,878
+cada um com 27 medições,
+como posição, área,
+
+13
+00:00:40,878 --> 00:00:43,921
+perímetro, luminosidade
+e espessura da chapa.
+
+14
+00:00:44,021 --> 00:00:48,719
+O tipo de defeito vem marcado em
+7 colunas, uma para cada tipo.
+
+15
+00:00:48,819 --> 00:00:52,088
+Os dois arquivos oficiais estão
+na pasta "dados" do projeto,
+
+16
+00:00:52,088 --> 00:00:54,071
+sem nenhuma alteração.
+
+17
+00:00:58,510 --> 00:01:00,742
+Na análise exploratória, a tabela traz
+
+18
+00:01:00,742 --> 00:01:04,743
+as estatísticas descritivas
+de todas as medições.
+
+19
+00:01:04,843 --> 00:01:08,687
+A base não tem valores
+ausentes nem linhas duplicadas.
+
+20
+00:01:08,787 --> 00:01:11,609
+As classes são desbalanceadas:
+o tipo mais comum
+
+21
+00:01:11,609 --> 00:01:17,090
+tem 673 registros, e o mais raro, só 55.
+
+22
+00:01:17,190 --> 00:01:20,443
+Os histogramas mostram
+colunas muito assimétricas,
+
+23
+00:01:20,443 --> 00:01:23,978
+e a matriz de correlação
+mostra colunas redundantes.
+
+24
+00:01:24,078 --> 00:01:27,629
+Os diagramas de caixa
+mostram que algumas medições
+
+25
+00:01:27,629 --> 00:01:29,757
+separam bem os tipos de defeito.
+
+26
+00:01:33,510 --> 00:01:36,778
+Cada transformação tem uma justificativa.
+
+27
+00:01:36,878 --> 00:01:40,499
+Nas colunas, eu juntei as 7
+colunas de defeito em uma só,
+
+28
+00:01:40,499 --> 00:01:41,993
+que é o alvo do modelo.
+
+29
+00:01:42,093 --> 00:01:44,421
+Removi duas colunas redundantes
+
+30
+00:01:44,421 --> 00:01:47,985
+e apliquei logaritmo em três
+colunas muito assimétricas.
+
+31
+00:01:48,085 --> 00:01:52,292
+A padronização fica dentro do
+pipeline, ajustada só com o treino.
+
+32
+00:01:52,392 --> 00:01:55,691
+Nas linhas, removi os registros
+fisicamente impossíveis:
+
+33
+00:01:55,691 --> 00:01:58,430
+a luminosidade média do
+defeito tem que ficar
+
+34
+00:01:58,430 --> 00:02:00,375
+entre a mínima e a máxima.
+
+35
+00:02:00,475 --> 00:02:03,096
+Dois registros não respeitavam essa regra,
+
+36
+00:02:03,096 --> 00:02:06,793
+e a base ficou com 1.939 linhas.
+
+37
+00:02:13,510 --> 00:02:16,109
+Depois das transformações,
+separei os dados
+
+38
+00:02:16,109 --> 00:02:20,469
+em treino, validação e
+teste: 70%, 15% e 15%.
+
+39
+00:02:20,569 --> 00:02:24,005
+A divisão é estratificada,
+então os três conjuntos
+
+40
+00:02:24,005 --> 00:02:27,058
+têm a mesma proporção
+de cada tipo de defeito.
+
+41
+00:02:27,158 --> 00:02:30,174
+O teste fica isolado
+até a avaliação final,
+
+42
+00:02:30,174 --> 00:02:32,367
+para evitar vazamento de dados.
+
+43
+00:02:38,510 --> 00:02:42,369
+No treinamento, comparei quatro
+modelos: regressão logística,
+
+44
+00:02:42,369 --> 00:02:45,204
+KNN, Random Forest e Gradient Boosting,
+
+45
+00:02:45,204 --> 00:02:47,346
+além de uma referência ingênua.
+
+46
+00:02:47,446 --> 00:02:50,066
+Todos são treinados com os mesmos dados
+
+47
+00:02:50,066 --> 00:02:52,570
+e comparados no conjunto de validação.
+
+48
+00:02:52,670 --> 00:02:55,307
+O critério é o F1-macro,
+que dá o mesmo peso
+
+49
+00:02:55,307 --> 00:02:57,453
+para cada tipo de defeito.
+
+50
+00:02:57,553 --> 00:03:02,080
+O Gradient Boosting teve
+o melhor resultado, 0,76,
+
+51
+00:03:02,080 --> 00:03:03,957
+e foi o modelo selecionado.
+
+52
+00:03:04,057 --> 00:03:07,468
+Repare que ele acerta todo o
+treino, mas não a validação:
+
+53
+00:03:07,468 --> 00:03:10,269
+por isso a escolha não
+pode ser feita no treino.
+
+54
+00:03:18,510 --> 00:03:21,197
+Na avaliação final, com
+o conjunto de teste,
+
+55
+00:03:21,197 --> 00:03:25,170
+a acurácia foi de 77,3%.
+
+56
+00:03:25,270 --> 00:03:30,512
+A precisão foi 0,82, o recall 0,78
+
+57
+00:03:30,512 --> 00:03:34,789
+e o F1-score 0,79, na média dos 7 tipos.
+
+58
+00:03:34,889 --> 00:03:38,605
+Na matriz de confusão, a
+diagonal mostra os acertos.
+
+59
+00:03:38,705 --> 00:03:42,223
+O modelo reconhece muito
+bem os riscos e as manchas,
+
+60
+00:03:42,223 --> 00:03:46,175
+e confunde mais as saliências
+com a classe de outros defeitos.
+
+61
+00:03:46,275 --> 00:03:50,453
+Na validação cruzada, a
+acurácia média foi de 80%,
+
+62
+00:03:50,453 --> 00:03:53,362
+contra 35% da referência ingênua.
+
+63
+00:03:58,510 --> 00:04:00,912
+Por fim, o modelo treinado
+é salvo em um arquivo
+
+64
+00:04:00,912 --> 00:04:04,914
+e carregado de novo, como
+faria um sistema de inspeção.
+
+65
+00:04:05,014 --> 00:04:09,626
+Eu passo as 27 medições de um
+defeito que o modelo nunca viu,
+
+66
+00:04:09,626 --> 00:04:12,229
+e ele responde: manchas,
+que é o tipo correto.
+
+67
+00:04:12,329 --> 00:04:15,714
+No controle da qualidade,
+a confiança também importa:
+
+68
+00:04:15,714 --> 00:04:19,344
+quando o modelo tem
+mais de 90% de certeza,
+
+69
+00:04:19,344 --> 00:04:22,573
+ele acerta 86% das vezes.
+
+70
+00:04:22,673 --> 00:04:26,389
+Os casos de baixa confiança
+podem ir para um inspetor.
+
+71
+00:04:33,510 --> 00:04:37,165
+Então, a esteira ficou
+completa, dos dados à predição,
+
+72
+00:04:37,165 --> 00:04:40,490
+aplicada ao controle da
+qualidade de chapas de aço.
+
+73
+00:04:40,590 --> 00:04:44,434
+O código, os dados e o passo
+a passo estão no GitHub.
+
+74
+00:04:44,534 --> 00:04:46,394
+Agradeço a atenção!
+
