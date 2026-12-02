@@ -1,0 +1,8 @@
+# Os arquivos oficiais da base não podem ter as quebras de linha convertidas pelo Git:
+# assim eles permanecem byte a byte iguais aos distribuídos pela UCI.
+dados/Faults.NNA      -text
+dados/Faults27x7_var  -text
+
+# Arquivos binários
+*.joblib binary
+*.png    binary

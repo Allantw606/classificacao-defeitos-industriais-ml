@@ -1,0 +1,26 @@
+# --- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# --- Ambientes virtuais
+.venv/
+venv/
+env/
+
+# --- Jupyter
+.ipynb_checkpoints/
+.jupyter/
+
+# --- Mídia pesada do vídeo (o vídeo é publicado no YouTube; legendas e roteiro ficam versionados)
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+
+# --- Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

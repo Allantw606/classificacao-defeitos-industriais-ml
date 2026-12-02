@@ -1,0 +1,15 @@
+# Dependências do projeto (Python 3.11 ou superior)
+#
+# O scikit-learn fica fixo na versão usada no vídeo, porque é ela que define os números:
+# com a 1.9.1 o teste dá 225 acertos em 291; com versões anteriores (testado: 1.2.2 e 1.8.0)
+# o notebook executa sem erros, mas dá 224 acertos.
+#
+# Versões da execução registrada no notebook:
+#   Python 3.13 | numpy 2.5.3 | pandas 3.0.5 | scikit-learn 1.9.1 | matplotlib 3.11.2 | joblib 1.6.0
+numpy>=1.26.4
+pandas>=2.0
+matplotlib>=3.9
+scikit-learn==1.9.1
+joblib>=1.4
+notebook>=6.5
+nbconvert>=7.16.4
