@@ -6,9 +6,9 @@ Esteira completa de aprendizado de máquina, em um notebook Python, para **ident
 
 | | |
 |---|---|
-| **Vídeo de apresentação (YouTube)** | `PREENCHER: link do vídeo` |
+| **Vídeo de apresentação (YouTube)** | `https://youtu.be/fd3a6WWuntc` |
 | **Notebook** | [`classificacao_defeitos_chapas_aco.ipynb`](classificacao_defeitos_chapas_aco.ipynb) (já executado, com todas as saídas) |
-| **Autor** | `PREENCHER: nome completo` |
+| **Autor** | `Allan Victor Pinheiro de Arruda ` |
 
 ## Resultados obtidos
 
@@ -114,8 +114,8 @@ Pré-requisito: **Python 3.11 ou superior** (exigido pelo scikit-learn 1.9.1, a 
 
 1. Clone o repositório e entre na pasta:
    ```bash
-   git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
-   cd SEU_REPOSITORIO
+   git clone https://github.com/Allantw606/classificacao-defeitos-industriais-ml.git
+   cd https://github.com/Allantw606/classificacao-defeitos-industriais-ml.git
    ```
 2. (Recomendado) Crie e ative um ambiente virtual:
    ```bash
